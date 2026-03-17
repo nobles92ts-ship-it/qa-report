@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA 테스트 결과서 - 2026.03.17</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --bg: #0B0F1A;
+    --bg-card: #111827;
+    --bg-card2: #1F2937;
+    --bg-elevated: #374151;
+    --accent: #3B82F6;
+    --accent-glow: rgba(59,130,246,0.15);
+    --pass: #10B981;
+    --pass-glow: rgba(16,185,129,0.12);
+    --fail: #EF4444;
+    --fail-glow: rgba(239,68,68,0.12);
+    --block: #F59E0B;
+    --block-glow: rgba(245,158,11,0.12);
+    --pending: #6B7280;
+    --na: #4B5563;
+    --text: #F9FAFB;
+    --text2: #9CA3AF;
+    --text3: #6B7280;
+    --border: #1F2937;
+    --border2: #374151;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.3);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Inter', 'Noto Sans KR', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Hero Cover ── */
+  .hero {
+    position: relative;
+    min-height: 420px;
+    background: linear-gradient(135deg, #0B0F1A 0%, #1E3A5F 50%, #0B0F1A 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 60px 0;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -150px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(16,185,129,0.05) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(59,130,246,0.1);
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:0.5; transform:scale(1.5); }
+  }
+  .hero h1 {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 0%, #94A3B8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--text2);
+    font-weight: 400;
+    margin-bottom: 40px;
+  }
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border2);
+    border-radius: var(--radius);
+    overflow: hidden;
+    max-width: 700px;
+  }
+  .hero-meta-item {
+    background: rgba(17,24,39,0.8);
+    backdrop-filter: blur(20px);
+    padding: 20px 24px;
+  }
+  .hero-meta-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text3);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .hero-meta-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* ── Container ── */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px;
+  }
+
+  /* ── Section ── */
+  .section {
+    margin-bottom: 48px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .section-bar {
+    width: 4px;
+    height: 28px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .section-bar.fail { background: var(--fail); }
+  .section-bar.pass { background: var(--pass); }
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  /* ── KPI Cards ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  .kpi-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .kpi-card.pass::before { background: var(--pass); }
+  .kpi-card.fail::before { background: var(--fail); }
+  .kpi-card.block::before { background: var(--block); }
+  .kpi-card.pending::before { background: var(--pending); }
+  .kpi-card.pass { background: linear-gradient(180deg, rgba(16,185,129,0.05) 0%, var(--bg-card) 100%); }
+  .kpi-card.fail { background: linear-gradient(180deg, rgba(239,68,68,0.05) 0%, var(--bg-card) 100%); }
+  .kpi-card.block { background: linear-gradient(180deg, rgba(245,158,11,0.05) 0%, var(--bg-card) 100%); }
+  .kpi-number {
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 4px;
+  }
+  .kpi-card.pass .kpi-number { color: var(--pass); }
+  .kpi-card.fail .kpi-number { color: var(--fail); }
+  .kpi-card.block .kpi-number { color: var(--block); }
+  .kpi-card.pending .kpi-number { color: var(--pending); }
+  .kpi-label {
+    font-size: 13px;
+    color: var(--text2);
+    font-weight: 500;
+  }
+
+  /* ── Progress Bar ── */
+  .progress-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 32px;
+  }
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+  }
+  .progress-title {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .progress-pct {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .progress-track {
+    height: 12px;
+    background: var(--bg-card2);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--accent), #60A5FA);
+    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+    animation: shimmer 2s infinite;
+  }
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  .progress-detail {
+    font-size: 13px;
+    color: var(--text3);
+  }
+
+  /* ── Chart + Legend ── */
+  .chart-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    align-items: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-bottom: 32px;
+  }
+  .donut-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .donut-wrap svg { filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); }
+  .legend-table { width: 100%; }
+  .legend-table th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text3);
+    font-weight: 600;
+    padding: 0 12px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+  }
+  .legend-table th:first-child { text-align: left; }
+  .legend-table td {
+    padding: 10px 12px;
+    font-size: 14px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    border-bottom: 1px solid var(--border);
+  }
+  .legend-table td:first-child { text-align: left; font-weight: 500; }
+  .legend-table td:last-child { font-weight: 700; }
+  .legend-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  /* ── Feature Table ── */
+  .feat-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .feat-table thead th {
+    background: var(--bg-card2);
+    color: var(--text2);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 14px 16px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .feat-table thead th:first-child { text-align: left; }
+  .feat-table tbody td {
+    padding: 14px 16px;
+    text-align: center;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .feat-table tbody td:first-child {
+    text-align: left;
+    font-weight: 500;
+  }
+  .feat-table tbody tr:hover td {
+    background: rgba(59,130,246,0.04);
+  }
+  .feat-table tbody tr:last-child td { border-bottom: none; }
+  .chip {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .chip-pass { background: var(--pass-glow); color: var(--pass); }
+  .chip-fail { background: var(--fail-glow); color: var(--fail); }
+  .chip-zero { color: var(--text3); }
+
+  /* ── Progress Bars (per feature) ── */
+  .feat-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .feat-bar-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 60px;
+    gap: 16px;
+    align-items: center;
+  }
+  .feat-bar-name {
+    font-size: 13px;
+    color: var(--text2);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .feat-bar-track {
+    height: 8px;
+    background: var(--bg-card2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .feat-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  .feat-bar-fill.done { background: linear-gradient(90deg, var(--pass), #34D399); }
+  .feat-bar-fill.wip { background: linear-gradient(90deg, var(--accent), #60A5FA); }
+  .feat-bar-fill.zero { background: var(--pending); width: 0 !important; }
+  .feat-bar-pct {
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── FAIL Table ── */
+  .fail-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--bg-card);
+    border: 1px solid rgba(239,68,68,0.15);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .fail-table thead th {
+    background: rgba(239,68,68,0.08);
+    color: var(--fail);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 14px 16px;
+    text-align: center;
+    border-bottom: 1px solid rgba(239,68,68,0.1);
+  }
+  .fail-table thead th:nth-child(3) { text-align: left; }
+  .fail-table tbody td {
+    padding: 12px 16px;
+    font-size: 13px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .fail-table tbody td:nth-child(3) { text-align: left; }
+  .fail-table tbody tr:hover td {
+    background: rgba(239,68,68,0.03);
+  }
+  .fail-table tbody tr:last-child td { border-bottom: none; }
+  .step-chip {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .step-normal { background: var(--pass-glow); color: var(--pass); }
+  .step-negative { background: var(--fail-glow); color: var(--fail); }
+  .step-exception { background: var(--block-glow); color: var(--block); }
+  .jira-link {
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration: none;
+    font-size: 12px;
+  }
+  .jira-link:hover { text-decoration: underline; }
+
+  /* ── Findings ── */
+  .findings {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .finding-card {
+    display: grid;
+    grid-template-columns: 4px 140px 1fr;
+    gap: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+  .finding-card:hover {
+    border-color: var(--border2);
+    transform: translateX(4px);
+  }
+  .finding-bar { border-radius: 0; }
+  .finding-bar.c-accent { background: var(--accent); }
+  .finding-bar.c-pending { background: var(--pending); }
+  .finding-bar.c-fail { background: var(--fail); }
+  .finding-bar.c-block { background: var(--block); }
+  .finding-label {
+    padding: 16px 20px;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    border-right: 1px solid var(--border);
+  }
+  .finding-desc {
+    padding: 16px 20px;
+    font-size: 14px;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--text3);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+
+  /* ── Fail Summary Cards ── */
+  .fail-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .fail-sum-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(239,68,68,0.12);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    text-align: center;
+  }
+  .fail-sum-num {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--fail);
+  }
+  .fail-sum-label {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 4px;
+  }
+
+  /* ── Animation ── */
+  .animate-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.6s ease forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity:1; transform:translateY(0); }
+  }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">LIVE REPORT</div>
+    <h1>QA 테스트 결과서</h1>
+    <p class="hero-sub">Game QA TC (2차 스프레드시트)</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">보고 일자</div>
+        <div class="hero-meta-value">2026.03.17</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">대상 기능</div>
+        <div class="hero-meta-value">8개 기능</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">총 TC</div>
+        <div class="hero-meta-value">973건</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">PC 진행률</div>
+        <div class="hero-meta-value" style="color:var(--accent)">26.1%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+<!-- ═══════ 1. 전체 현황 ═══════ -->
+<div class="section animate-in">
+  <div class="section-header">
+    <div class="section-bar"></div>
+    <h2 class="section-title">전체 현황 요약</h2>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card pass animate-in delay-1">
+      <div class="kpi-number">194</div>
+      <div class="kpi-label">PASS</div>
+    </div>
+    <div class="kpi-card fail animate-in delay-2">
+      <div class="kpi-number">23</div>
+      <div class="kpi-label">FAIL</div>
+    </div>
+    <div class="kpi-card block animate-in delay-3">
+      <div class="kpi-number">0</div>
+      <div class="kpi-label">BLOCK</div>
+    </div>
+    <div class="kpi-card pending animate-in delay-4">
+      <div class="kpi-number">614</div>
+      <div class="kpi-label">미진행</div>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-header">
+      <div class="progress-title">PC 테스트 진행률</div>
+      <div class="progress-pct">26.1%</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" style="width:26.1%"></div>
+    </div>
+    <div class="progress-detail">실행 대상 831건 중 217건 완료 (PASS 194 + FAIL 23)</div>
+  </div>
+
+  <!-- Donut + Legend -->
+  <div class="chart-row">
+    <div class="donut-wrap">
+      <svg width="180" height="180" viewBox="0 0 180 180">
+        <circle cx="90" cy="90" r="70" fill="none" stroke="#1F2937" stroke-width="24"/>
+        <!-- N/A: 142 / 973 = 14.6% -->
+        <circle cx="90" cy="90" r="70" fill="none" stroke="#4B5563" stroke-width="24"
+          stroke-dasharray="439.82" stroke-dashoffset="0"
+          transform="rotate(-90 90 90)" opacity="0.5"/>
+        <!-- 미진행: 614 / 973 = 63.1% -->
+        <circle cx="90" cy="90" r="70" fill="none" stroke="#6B7280" stroke-width="24"
+          stroke-dasharray="277.6 162.22" stroke-dashoffset="0"
+          transform="rotate(-90 90 90)"/>
+        <!-- PASS: 194 / 973 = 19.9% -->
+        <circle cx="90" cy="90" r="70" fill="none" stroke="#10B981" stroke-width="24"
+          stroke-dasharray="87.7 352.12" stroke-dashoffset="0"
+          transform="rotate(-90 90 90)"/>
+        <!-- FAIL: 23 / 973 = 2.4% -->
+        <circle cx="90" cy="90" r="70" fill="none" stroke="#EF4444" stroke-width="24"
+          stroke-dasharray="10.4 429.42" stroke-dashoffset="-87.7"
+          transform="rotate(-90 90 90)"/>
+        <!-- Center -->
+        <circle cx="90" cy="90" r="52" fill="#111827"/>
+        <text x="90" y="86" text-anchor="middle" fill="white" font-size="22" font-weight="800" font-family="Inter">26%</text>
+        <text x="90" y="104" text-anchor="middle" fill="#6B7280" font-size="11" font-family="Inter">진행률</text>
+      </svg>
+    </div>
+    <table class="legend-table">
+      <thead><tr><th>상태</th><th>PC</th><th>모바일</th><th>합계</th></tr></thead>
+      <tbody>
+        <tr><td><span class="legend-dot" style="background:var(--pass)"></span>PASS</td><td>194</td><td>0</td><td>194</td></tr>
+        <tr><td><span class="legend-dot" style="background:var(--fail)"></span>FAIL</td><td>23</td><td>0</td><td>23</td></tr>
+        <tr><td><span class="legend-dot" style="background:var(--block)"></span>BLOCK</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td><span class="legend-dot" style="background:var(--pending)"></span>미진행</td><td>614</td><td>883</td><td>1,497</td></tr>
+        <tr><td><span class="legend-dot" style="background:var(--na)"></span>N/A</td><td>142</td><td>90</td><td>232</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════ 2. 기능별 현황 ═══════ -->
+<div class="section animate-in">
+  <div class="section-header">
+    <div class="section-bar"></div>
+    <h2 class="section-title">기능별 상세 현황</h2>
+  </div>
+
+  <table class="feat-table">
+    <thead>
+      <tr><th style="text-align:left">기능</th><th>TC</th><th>PASS</th><th>FAIL</th><th>미진행</th><th>N/A</th><th>진행률</th></tr>
+    </thead>
+    <tbody id="feat-body"></tbody>
+  </table>
+
+  <div class="feat-bars" style="margin-top:32px" id="feat-bars"></div>
+</div>
+
+<!-- ═══════ 3. FAIL 상세 ═══════ -->
+<div class="section animate-in">
+  <div class="section-header">
+    <div class="section-bar fail"></div>
+    <h2 class="section-title">FAIL 상세 내역</h2>
+  </div>
+
+  <div class="fail-summary">
+    <div class="fail-sum-card">
+      <div class="fail-sum-num">23</div>
+      <div class="fail-sum-label">총 FAIL 건수</div>
+    </div>
+    <div class="fail-sum-card">
+      <div class="fail-sum-num">17</div>
+      <div class="fail-sum-label">친구_시스템</div>
+    </div>
+    <div class="fail-sum-card">
+      <div class="fail-sum-num">6</div>
+      <div class="fail-sum-label">아이템 귀속 시스템</div>
+    </div>
+  </div>
+
+  <table class="fail-table">
+    <thead>
+      <tr><th>기능</th><th>TC ID</th><th style="text-align:left">분류</th><th>검증단계</th><th>Jira</th></tr>
+    </thead>
+    <tbody id="fail-body"></tbody>
+  </table>
+</div>
+
+<!-- ═══════ 4. 종합 소견 ═══════ -->
+<div class="section animate-in">
+  <div class="section-header">
+    <div class="section-bar pass"></div>
+    <h2 class="section-title">종합 소견</h2>
+  </div>
+  <div class="findings">
+    <div class="finding-card"><div class="finding-bar c-accent"></div><div class="finding-label">PC 테스트</div><div class="finding-desc">3개 기능 완료 (친구_시스템, Loot Toast UI, 아이템 귀속 시스템) | 진행률 26.1%</div></div>
+    <div class="finding-card"><div class="finding-bar c-pending"></div><div class="finding-label">모바일 테스트</div><div class="finding-desc">전 기능 미진행 (0%) — PC 테스트 완료 후 순차 진행 예정</div></div>
+    <div class="finding-card"><div class="finding-bar c-fail"></div><div class="finding-label">FAIL 현황</div><div class="finding-desc">총 23건 발견 — 친구_시스템 17건 / 아이템 귀속 시스템 6건</div></div>
+    <div class="finding-card"><div class="finding-bar c-block"></div><div class="finding-label">등록된 버그</div><div class="finding-desc">DXBUG-629, 630, 631, 633, 634, 638, 639, 641, 642, 643, 644, 646 (12종)</div></div>
+    <div class="finding-card"><div class="finding-bar c-pending"></div><div class="finding-label">미진행 기능</div><div class="finding-desc">아이템_수집, 인터렉션, 범위_발사체, 장비_외형, 필드_보스 (5개 기능)</div></div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  본 문서는 Claude Code에 의해 자동 생성되었습니다. &nbsp;|&nbsp; DEXAR QA Team &nbsp;|&nbsp; 2026-03-17
+</div>
+
+<script>
+// ── Data ──
+const sheets = [
+  {name:"친구_시스템", total:163, pc:{PASS:105,FAIL:17,BLOCK:0,pending:0,NA:41}, mob:{PASS:0,FAIL:0,BLOCK:0,pending:148,NA:15}},
+  {name:"Loot Toast UI", total:65, pc:{PASS:56,FAIL:0,BLOCK:0,pending:0,NA:9}, mob:{PASS:0,FAIL:0,BLOCK:0,pending:64,NA:1}},
+  {name:"아이템 귀속 시스템", total:83, pc:{PASS:33,FAIL:6,BLOCK:0,pending:0,NA:44}, mob:{PASS:0,FAIL:0,BLOCK:0,pending:61,NA:22}},
+  {name:"아이템_수집_시스템", total:186, pc:{PASS:0,FAIL:0,BLOCK:0,pending:160,NA:26}, mob:{PASS:0,FAIL:0,BLOCK:0,pending:157,NA:29}},
+  {name:"인터렉션_기능", total:225, pc:{PASS:0,FAIL:0,BLOCK:0,pending:204,NA:21}, mob:{PASS:0,FAIL:0,BLOCK:0,pending:203,NA:22}},
+  {name:"범위_발사체", total:70, pc:{PASS:0,FAIL:0,BLOCK:0,pending:70,NA:0}, mob:{PASS:0,FAIL:0,BLOCK:0,pending:70,NA:0}},
+  {name:"장비_아이템_외형_처리", total:64, pc:{PASS:0,FAIL:0,BLOCK:0,pending:64,NA:0}, mob:{PASS:0,FAIL:0,BLOCK:0,pending:64,NA:0}},
+  {name:"필드_보스_시스템_개선", total:117, pc:{PASS:0,FAIL:0,BLOCK:0,pending:116,NA:1}, mob:{PASS:0,FAIL:0,BLOCK:0,pending:116,NA:1}},
+];
+
+const fails = [
+  {sheet:"친구_시스템",id:"010",cat:"탭 구성 > 팁 랜덤 변경",step:"정상",bug:"DXBUG-629"},
+  {sheet:"친구_시스템",id:"012",cat:"탭 구성 > 팁 테이블 기반 표시",step:"정상",bug:"DXBUG-629"},
+  {sheet:"친구_시스템",id:"019",cat:"등록 조건 및 자동 삭제",step:"예외",bug:"DXBUG-631"},
+  {sheet:"친구_시스템",id:"031",cat:"접속 상태 표시",step:"정상",bug:"DXBUG-630"},
+  {sheet:"친구_시스템",id:"043",cat:"빠른 이동",step:"부정",bug:"DXBUG-634"},
+  {sheet:"친구_시스템",id:"050",cat:"빠른 이동 > 이동 중 친구 로그아웃",step:"예외",bug:"-"},
+  {sheet:"친구_시스템",id:"051",cat:"빠른 이동 > 이동 중 친구 지역 이동",step:"예외",bug:"-"},
+  {sheet:"친구_시스템",id:"062",cat:"편의 기능",step:"정상",bug:"DXBUG-646"},
+  {sheet:"친구_시스템",id:"063",cat:"편의 기능 > UI 갱신 시 메뉴 닫힘",step:"예외",bug:"-"},
+  {sheet:"친구_시스템",id:"102",cat:"검색 기능 > 자기 자신 검색",step:"부정",bug:"DXBUG-633"},
+  {sheet:"친구_시스템",id:"103",cat:"검색 기능 > 이미 등록된 친구 검색",step:"예외",bug:"DXBUG-638"},
+  {sheet:"친구_시스템",id:"104",cat:"검색 기능 > 수락 대기 중 유저 검색",step:"예외",bug:"DXBUG-638"},
+  {sheet:"친구_시스템",id:"126",cat:"추천 알고리즘 > 기존 친구/요청 중 유저 미표시",step:"예외",bug:"DXBUG-639"},
+  {sheet:"친구_시스템",id:"133",cat:"길드원 탭 > 이미 친구인 길드원 미표시",step:"정상",bug:"DXBUG-641"},
+  {sheet:"친구_시스템",id:"136",cat:"길드원 탭 > 이미 친구인 길드원 목록 제외",step:"정상",bug:"DXBUG-641"},
+  {sheet:"친구_시스템",id:"149",cat:"실시간 갱신 > 친구 맵 이름 실시간 갱신",step:"정상",bug:"DXBUG-630"},
+  {sheet:"친구_시스템",id:"-",cat:"경계 대상 > 계정 내 친구 추가",step:"예외",bug:"DXBUG-633"},
+  {sheet:"아이템 귀속",id:"002",cat:"획득처별 귀속 타입 적용",step:"예외",bug:"DXBUG-642, 643"},
+  {sheet:"아이템 귀속",id:"010",cat:"획득처별 귀속 타입 > 마을 상인 구매",step:"정상",bug:"DXBUG-644"},
+  {sheet:"아이템 귀속",id:"034",cat:"획득처별 귀속 타입 > BindCategory별",step:"정상",bug:"DXBUG-644"},
+  {sheet:"아이템 귀속",id:"078",cat:"미리보기 UI > 제작 미리보기 귀속 표시",step:"정상",bug:"DXBUG-642"},
+  {sheet:"아이템 귀속",id:"079",cat:"미리보기 UI 귀속 표시",step:"예외",bug:"-"},
+  {sheet:"아이템 귀속",id:"080",cat:"미리보기 UI 귀속 표시",step:"부정",bug:"-"},
+];
+
+// ── Render Feature Table ──
+const fb = document.getElementById('feat-body');
+const bars = document.getElementById('feat-bars');
+sheets.forEach(s => {
+  const target = s.total - s.pc.NA;
+  const done = s.pc.PASS + s.pc.FAIL + s.pc.BLOCK;
+  const rate = target ? (done/target*100) : 0;
+
+  const passHtml = s.pc.PASS > 0 ? `<span class="chip chip-pass">${s.pc.PASS}</span>` : `<span class="chip-zero">0</span>`;
+  const failHtml = s.pc.FAIL > 0 ? `<span class="chip chip-fail">${s.pc.FAIL}</span>` : `<span class="chip-zero">0</span>`;
+  const rateColor = rate === 100 ? 'var(--pass)' : rate > 0 ? 'var(--accent)' : 'var(--text3)';
+
+  fb.innerHTML += `<tr>
+    <td>${s.name}</td><td>${s.total}</td><td>${passHtml}</td><td>${failHtml}</td>
+    <td>${s.pc.pending}</td><td>${s.pc.NA}</td>
+    <td style="color:${rateColor};font-weight:700">${rate.toFixed(0)}%</td>
+  </tr>`;
+
+  const cls = rate===100 ? 'done' : rate>0 ? 'wip' : 'zero';
+  bars.innerHTML += `<div class="feat-bar-row">
+    <div class="feat-bar-name">${s.name}</div>
+    <div class="feat-bar-track"><div class="feat-bar-fill ${cls}" style="width:${rate}%"></div></div>
+    <div class="feat-bar-pct" style="color:${rateColor}">${rate.toFixed(0)}%</div>
+  </div>`;
+});
+
+// ── Render Fail Table ──
+const flb = document.getElementById('fail-body');
+fails.forEach(f => {
+  const stepCls = f.step==='정상' ? 'step-normal' : f.step==='부정' ? 'step-negative' : 'step-exception';
+  const bugHtml = f.bug==='-' ? '<span style="color:var(--text3)">-</span>' : f.bug.split(', ').map(b => `<a class="jira-link" href="https://dexar.atlassian.net/browse/${b.trim()}" target="_blank">${b.trim()}</a>`).join(', ');
+  flb.innerHTML += `<tr>
+    <td style="color:var(--text2);font-size:12px">${f.sheet}</td>
+    <td>${f.id}</td>
+    <td>${f.cat}</td>
+    <td><span class="step-chip ${stepCls}">${f.step}</span></td>
+    <td>${bugHtml}</td>
+  </tr>`;
+});
+</script>
+
+</body>
+</html>
