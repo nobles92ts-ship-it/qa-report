@@ -578,11 +578,11 @@
       </div>
       <div class="hero-meta-item">
         <div class="hero-meta-label">총 TC</div>
-        <div class="hero-meta-value">973건</div>
+        <div class="hero-meta-value">963건</div>
       </div>
       <div class="hero-meta-item">
         <div class="hero-meta-label">PC 진행률</div>
-        <div class="hero-meta-value" style="color:var(--accent)">26.1%</div>
+        <div class="hero-meta-value" style="color:var(--accent)">42.4%</div>
       </div>
     </div>
   </div>
@@ -599,11 +599,11 @@
 
   <div class="kpi-grid">
     <div class="kpi-card pass animate-in delay-1">
-      <div class="kpi-number">194</div>
+      <div class="kpi-number">293</div>
       <div class="kpi-label">PASS</div>
     </div>
     <div class="kpi-card fail animate-in delay-2">
-      <div class="kpi-number">23</div>
+      <div class="kpi-number">26</div>
       <div class="kpi-label">FAIL</div>
     </div>
     <div class="kpi-card block animate-in delay-3">
@@ -611,7 +611,7 @@
       <div class="kpi-label">BLOCK</div>
     </div>
     <div class="kpi-card pending animate-in delay-4">
-      <div class="kpi-number">614</div>
+      <div class="kpi-number">434</div>
       <div class="kpi-label">미진행</div>
     </div>
   </div>
@@ -619,12 +619,12 @@
   <div class="progress-section">
     <div class="progress-header">
       <div class="progress-title">PC 테스트 진행률</div>
-      <div class="progress-pct">26.1%</div>
+      <div class="progress-pct">42.4%</div>
     </div>
     <div class="progress-track">
-      <div class="progress-fill" style="width:26.1%"></div>
+      <div class="progress-fill" style="width:42.4%"></div>
     </div>
-    <div class="progress-detail">실행 대상 831건 중 217건 완료 (PASS 194 + FAIL 23)</div>
+    <div class="progress-detail">실행 대상 753건 중 319건 완료 (PASS 293 + FAIL 26)</div>
   </div>
 
   <!-- Donut + Legend -->
@@ -657,8 +657,8 @@
     <table class="legend-table">
       <thead><tr><th>상태</th><th>PC</th><th>모바일</th><th>합계</th></tr></thead>
       <tbody>
-        <tr><td><span class="legend-dot" style="background:var(--pass)"></span>PASS</td><td>194</td><td>0</td><td>194</td></tr>
-        <tr><td><span class="legend-dot" style="background:var(--fail)"></span>FAIL</td><td>23</td><td>0</td><td>23</td></tr>
+        <tr><td><span class="legend-dot" style="background:var(--pass)"></span>PASS</td><td>293</td><td>0</td><td>293</td></tr>
+        <tr><td><span class="legend-dot" style="background:var(--fail)"></span>FAIL</td><td>26</td><td>0</td><td>26</td></tr>
         <tr><td><span class="legend-dot" style="background:var(--block)"></span>BLOCK</td><td>0</td><td>0</td><td>0</td></tr>
         <tr><td><span class="legend-dot" style="background:var(--pending)"></span>미진행</td><td>614</td><td>883</td><td>1,497</td></tr>
         <tr><td><span class="legend-dot" style="background:var(--na)"></span>N/A</td><td>142</td><td>90</td><td>232</td></tr>
@@ -691,20 +691,7 @@
     <h2 class="section-title">FAIL 상세 내역</h2>
   </div>
 
-  <div class="fail-summary">
-    <div class="fail-sum-card">
-      <div class="fail-sum-num">23</div>
-      <div class="fail-sum-label">총 FAIL 건수</div>
-    </div>
-    <div class="fail-sum-card">
-      <div class="fail-sum-num">17</div>
-      <div class="fail-sum-label">친구_시스템</div>
-    </div>
-    <div class="fail-sum-card">
-      <div class="fail-sum-num">6</div>
-      <div class="fail-sum-label">아이템 귀속 시스템</div>
-    </div>
-  </div>
+  <div class="fail-summary"><div class="fail-sum-card"><div class="fail-sum-num">26</div><div class="fail-sum-label">총 FAIL 건수</div></div><div class="fail-sum-card"><div class="fail-sum-num">16</div><div class="fail-sum-label">친구_시스템</div></div><div class="fail-sum-card"><div class="fail-sum-num">6</div><div class="fail-sum-label">아이템 귀속 시스템</div></div></div>
 
   <table class="fail-table">
     <thead>
@@ -721,7 +708,12 @@
     <h2 class="section-title">종합 소견</h2>
   </div>
   <div class="findings">
-    <div class="finding-card"><div class="finding-bar c-accent"></div><div class="finding-label">PC 테스트</div><div class="finding-desc">3개 기능 완료 (친구_시스템, Loot Toast UI, 아이템 귀속 시스템) | 진행률 26.1%</div></div>
+    <div class="finding-card"><div class="finding-bar c-accent"></div><div class="finding-label">PC 테스트</div><div class="finding-desc">3개 기능 완료 (친구_시스템, Loot Toast UI, 아이템 귀속 시스템) | 진행률 42.4%</div></div>
+    <div class="finding-card"><div class="finding-bar c-pending"></div><div class="finding-label">모바일 테스트</div><div class="finding-desc">전 기능 미진행 (0%) — PC 테스트 완료 후 순차 진행 예정</div></div>
+    <div class="finding-card"><div class="finding-bar c-fail"></div><div class="finding-label">FAIL 현황</div><div class="finding-desc">총 26건 발견 — 친구_시스템 16건 / 아이템 귀속 시스템 6건 / 인터렉션_기능 4건</div></div>
+    <div class="finding-card"><div class="finding-bar c-block"></div><div class="finding-label">등록된 버그</div><div class="finding-desc">DXBUG-629, DXBUG-631, DXBUG-630, DXBUG-634, DXBUG-646, DXBUG-633, DXBUG-638, DXBUG-639, DXBUG-641, DXBUG-642, DXBUG-643, DXBUG-644, DXBUG-650 (13종)</div></div>
+    <div class="finding-card"><div class="finding-bar c-pending"></div><div class="finding-label">미진행 기능</div><div class="finding-desc">아이템_수집_시스템, 범위_발사체, 장비_아이템_외형_처리, 필드_보스_시스템_개선 (4개 기능)</div></div>
+  </div>
     <div class="finding-card"><div class="finding-bar c-pending"></div><div class="finding-label">모바일 테스트</div><div class="finding-desc">전 기능 미진행 (0%) — PC 테스트 완료 후 순차 진행 예정</div></div>
     <div class="finding-card"><div class="finding-bar c-fail"></div><div class="finding-label">FAIL 현황</div><div class="finding-desc">총 23건 발견 — 친구_시스템 17건 / 아이템 귀속 시스템 6건</div></div>
     <div class="finding-card"><div class="finding-bar c-block"></div><div class="finding-label">등록된 버그</div><div class="finding-desc">DXBUG-629, 630, 631, 633, 634, 638, 639, 641, 642, 643, 644, 646 (12종)</div></div>
@@ -732,47 +724,13 @@
 </div>
 
 <div class="footer">
-  본 문서는 Claude Code에 의해 자동 생성되었습니다. &nbsp;|&nbsp; DEXAR QA Team &nbsp;|&nbsp; 2026-03-17
-</div>
+  본 문서는 Claude Code에 의해 자동 생성되었습니다. &nbsp;|&nbsp; DEXAR QA Team &nbsp;|&nbsp; 2026.03.17</div>
 
 <script>
 // ── Data ──
-const sheets = [
-  {name:"친구_시스템", total:163, pc:{PASS:105,FAIL:17,BLOCK:0,pending:0,NA:41}, mob:{PASS:0,FAIL:0,BLOCK:0,pending:148,NA:15}},
-  {name:"Loot Toast UI", total:65, pc:{PASS:56,FAIL:0,BLOCK:0,pending:0,NA:9}, mob:{PASS:0,FAIL:0,BLOCK:0,pending:64,NA:1}},
-  {name:"아이템 귀속 시스템", total:83, pc:{PASS:33,FAIL:6,BLOCK:0,pending:0,NA:44}, mob:{PASS:0,FAIL:0,BLOCK:0,pending:61,NA:22}},
-  {name:"아이템_수집_시스템", total:186, pc:{PASS:0,FAIL:0,BLOCK:0,pending:160,NA:26}, mob:{PASS:0,FAIL:0,BLOCK:0,pending:157,NA:29}},
-  {name:"인터렉션_기능", total:225, pc:{PASS:0,FAIL:0,BLOCK:0,pending:204,NA:21}, mob:{PASS:0,FAIL:0,BLOCK:0,pending:203,NA:22}},
-  {name:"범위_발사체", total:70, pc:{PASS:0,FAIL:0,BLOCK:0,pending:70,NA:0}, mob:{PASS:0,FAIL:0,BLOCK:0,pending:70,NA:0}},
-  {name:"장비_아이템_외형_처리", total:64, pc:{PASS:0,FAIL:0,BLOCK:0,pending:64,NA:0}, mob:{PASS:0,FAIL:0,BLOCK:0,pending:64,NA:0}},
-  {name:"필드_보스_시스템_개선", total:117, pc:{PASS:0,FAIL:0,BLOCK:0,pending:116,NA:1}, mob:{PASS:0,FAIL:0,BLOCK:0,pending:116,NA:1}},
-];
+const sheets = [{"name":"친구_시스템","total":162,"pc":{"PASS":105,"FAIL":16,"BLOCK":0,"pending":0,"NA":41},"mob":{"PASS":0,"FAIL":0,"BLOCK":0,"pending":147,"NA":15}},{"name":"Loot Toast UI","total":65,"pc":{"PASS":56,"FAIL":0,"BLOCK":0,"pending":0,"NA":9},"mob":{"PASS":0,"FAIL":0,"BLOCK":0,"pending":64,"NA":1}},{"name":"아이템 귀속 시스템","total":83,"pc":{"PASS":33,"FAIL":6,"BLOCK":0,"pending":0,"NA":44},"mob":{"PASS":0,"FAIL":0,"BLOCK":0,"pending":61,"NA":22}},{"name":"인터렉션_기능","total":216,"pc":{"PASS":99,"FAIL":4,"BLOCK":0,"pending":24,"NA":89},"mob":{"PASS":0,"FAIL":0,"BLOCK":0,"pending":194,"NA":22}},{"name":"아이템_수집_시스템","total":186,"pc":{"PASS":0,"FAIL":0,"BLOCK":0,"pending":160,"NA":26},"mob":{"PASS":0,"FAIL":0,"BLOCK":0,"pending":157,"NA":29}},{"name":"범위_발사체","total":70,"pc":{"PASS":0,"FAIL":0,"BLOCK":0,"pending":70,"NA":0},"mob":{"PASS":0,"FAIL":0,"BLOCK":0,"pending":70,"NA":0}},{"name":"장비_아이템_외형_처리","total":64,"pc":{"PASS":0,"FAIL":0,"BLOCK":0,"pending":64,"NA":0},"mob":{"PASS":0,"FAIL":0,"BLOCK":0,"pending":64,"NA":0}},{"name":"필드_보스_시스템_개선","total":117,"pc":{"PASS":0,"FAIL":0,"BLOCK":0,"pending":116,"NA":1},"mob":{"PASS":0,"FAIL":0,"BLOCK":0,"pending":116,"NA":1}}];
 
-const fails = [
-  {sheet:"친구_시스템",id:"010",cat:"탭 구성 > 팁 랜덤 변경",step:"정상",bug:"DXBUG-629"},
-  {sheet:"친구_시스템",id:"012",cat:"탭 구성 > 팁 테이블 기반 표시",step:"정상",bug:"DXBUG-629"},
-  {sheet:"친구_시스템",id:"019",cat:"등록 조건 및 자동 삭제",step:"예외",bug:"DXBUG-631"},
-  {sheet:"친구_시스템",id:"031",cat:"접속 상태 표시",step:"정상",bug:"DXBUG-630"},
-  {sheet:"친구_시스템",id:"043",cat:"빠른 이동",step:"부정",bug:"DXBUG-634"},
-  {sheet:"친구_시스템",id:"050",cat:"빠른 이동 > 이동 중 친구 로그아웃",step:"예외",bug:"-"},
-  {sheet:"친구_시스템",id:"051",cat:"빠른 이동 > 이동 중 친구 지역 이동",step:"예외",bug:"-"},
-  {sheet:"친구_시스템",id:"062",cat:"편의 기능",step:"정상",bug:"DXBUG-646"},
-  {sheet:"친구_시스템",id:"063",cat:"편의 기능 > UI 갱신 시 메뉴 닫힘",step:"예외",bug:"-"},
-  {sheet:"친구_시스템",id:"102",cat:"검색 기능 > 자기 자신 검색",step:"부정",bug:"DXBUG-633"},
-  {sheet:"친구_시스템",id:"103",cat:"검색 기능 > 이미 등록된 친구 검색",step:"예외",bug:"DXBUG-638"},
-  {sheet:"친구_시스템",id:"104",cat:"검색 기능 > 수락 대기 중 유저 검색",step:"예외",bug:"DXBUG-638"},
-  {sheet:"친구_시스템",id:"126",cat:"추천 알고리즘 > 기존 친구/요청 중 유저 미표시",step:"예외",bug:"DXBUG-639"},
-  {sheet:"친구_시스템",id:"133",cat:"길드원 탭 > 이미 친구인 길드원 미표시",step:"정상",bug:"DXBUG-641"},
-  {sheet:"친구_시스템",id:"136",cat:"길드원 탭 > 이미 친구인 길드원 목록 제외",step:"정상",bug:"DXBUG-641"},
-  {sheet:"친구_시스템",id:"149",cat:"실시간 갱신 > 친구 맵 이름 실시간 갱신",step:"정상",bug:"DXBUG-630"},
-  {sheet:"친구_시스템",id:"-",cat:"경계 대상 > 계정 내 친구 추가",step:"예외",bug:"DXBUG-633"},
-  {sheet:"아이템 귀속",id:"002",cat:"획득처별 귀속 타입 적용",step:"예외",bug:"DXBUG-642, 643"},
-  {sheet:"아이템 귀속",id:"010",cat:"획득처별 귀속 타입 > 마을 상인 구매",step:"정상",bug:"DXBUG-644"},
-  {sheet:"아이템 귀속",id:"034",cat:"획득처별 귀속 타입 > BindCategory별",step:"정상",bug:"DXBUG-644"},
-  {sheet:"아이템 귀속",id:"078",cat:"미리보기 UI > 제작 미리보기 귀속 표시",step:"정상",bug:"DXBUG-642"},
-  {sheet:"아이템 귀속",id:"079",cat:"미리보기 UI 귀속 표시",step:"예외",bug:"-"},
-  {sheet:"아이템 귀속",id:"080",cat:"미리보기 UI 귀속 표시",step:"부정",bug:"-"},
-];
+const fails = [{"sheet":"친구_시스템","id":"010","cat":"팁 랜덤 변경","step":"정상","bug":"DXBUG-629"},{"sheet":"친구_시스템","id":"012","cat":"팁 테이블(TipType/TipCode) 기반 표시","step":"정상","bug":"DXBUG-629"},{"sheet":"친구_시스템","id":"019","cat":"","step":"예외","bug":"DXBUG-631"},{"sheet":"친구_시스템","id":"031","cat":"","step":"정상","bug":"DXBUG-630"},{"sheet":"친구_시스템","id":"043","cat":"","step":"부정","bug":"DXBUG-634"},{"sheet":"친구_시스템","id":"050","cat":"이동 중 친구 로그아웃","step":"예외","bug":"-"},{"sheet":"친구_시스템","id":"051","cat":"이동 중 친구 지역 이동","step":"예외","bug":"-"},{"sheet":"친구_시스템","id":"062","cat":"","step":"정상","bug":"DXBUG-646"},{"sheet":"친구_시스템","id":"063","cat":"UI 갱신 시 메뉴 닫힘","step":"예외","bug":"-"},{"sheet":"친구_시스템","id":"102","cat":"자기 자신 검색","step":"부정","bug":"DXBUG-633"},{"sheet":"친구_시스템","id":"103","cat":"이미 등록된 친구 검색","step":"예외","bug":"DXBUG-638"},{"sheet":"친구_시스템","id":"104","cat":"수락 대기 중 유저 검색","step":"예외","bug":"DXBUG-638"},{"sheet":"친구_시스템","id":"126","cat":"기존 친구/요청 중 유저 미표시","step":"예외","bug":"DXBUG-639"},{"sheet":"친구_시스템","id":"133","cat":"이미 친구인 길드원 미표시","step":"정상","bug":"DXBUG-641"},{"sheet":"친구_시스템","id":"136","cat":"이미 친구인 길드원 목록 제외","step":"정상","bug":"DXBUG-641"},{"sheet":"친구_시스템","id":"149","cat":"친구 맵 이름 실시간 갱신","step":"정상","bug":"DXBUG-630"},{"sheet":"아이템 귀속 시스템","id":"002","cat":"","step":"예외","bug":"DXBUG-642\nDXBUG-643"},{"sheet":"아이템 귀속 시스템","id":"010","cat":"마을 상인 구매 귀속 적용","step":"정상","bug":"DXBUG-644"},{"sheet":"아이템 귀속 시스템","id":"034","cat":"BindCategory별 귀속 타입 다른 경우","step":"정상","bug":"DXBUG-644"},{"sheet":"아이템 귀속 시스템","id":"078","cat":"미리보기 UI 귀속 표시 > 제작 미리보기 귀속 표시","step":"정상","bug":"DXBUG-642"},{"sheet":"아이템 귀속 시스템","id":"079","cat":"","step":"예외","bug":"-"},{"sheet":"아이템 귀속 시스템","id":"080","cat":"","step":"부정","bug":"-"},{"sheet":"인터렉션_기능","id":"011","cat":"","step":"정상","bug":"DXBUG-650"},{"sheet":"인터렉션_기능","id":"012","cat":"","step":"부정","bug":"DXBUG-650"},{"sheet":"인터렉션_기능","id":"021","cat":"프랍 아이콘","step":"정상","bug":"DXBUG-650"},{"sheet":"인터렉션_기능","id":"022","cat":"","step":"정상","bug":"DXBUG-650"}];
 
 // ── Render Feature Table ──
 const fb = document.getElementById('feat-body');
